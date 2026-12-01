@@ -22,6 +22,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-inter);
   --font-display: var(--font-manrope);
+  --font-editorial: var(--font-fraunces);
 
   --color-paper: var(--paper);
   --color-canvas: var(--canvas);
@@ -139,6 +140,48 @@
   }
 }
 
+/* Admin sidebar: nav rows settle in once on mount. */
+@keyframes admin-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Admin dashboard: cards settle in and the publish ring draws once. */
+@keyframes dashboard-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes dashboard-ring {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dashboard-ring {
+    animation: dashboard-ring 1.2s cubic-bezier(0.16, 1, 0.3, 1) 350ms
+      backwards;
+  }
+}
+
 /* Signature moment: strata seams draw themselves once on load. Decorative only. */
 @keyframes seam-draw {
   to {
@@ -168,5 +211,483 @@
 @media (prefers-reduced-motion: no-preference) {
   .cue-nudge {
     animation: cue-nudge 2.4s ease-in-out infinite;
+  }
+}
+
+/* Post editor: ProseMirror content follows the site's editorial type system. */
+.post-editor .tiptap {
+  min-height: 460px;
+  padding: 1.5rem;
+  color: var(--color-ink);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 1rem;
+  line-height: 1.8;
+  outline: none;
+}
+
+.post-editor .tiptap:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 1px rgba(150, 79, 76, 0.18);
+}
+
+.post-editor .tiptap > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.post-editor .tiptap > * + * {
+  margin-top: 0.9em;
+}
+
+.post-editor .tiptap h1,
+.post-editor .tiptap h2,
+.post-editor .tiptap h3 {
+  color: var(--color-ink-strong);
+  font-family: var(--font-manrope), sans-serif;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.post-editor .tiptap h1 {
+  margin-top: 1.5em;
+  font-size: 1.875rem;
+}
+
+.post-editor .tiptap h2 {
+  margin-top: 1.5em;
+  font-size: 1.5rem;
+}
+
+.post-editor .tiptap h3 {
+  margin-top: 1.35em;
+  font-size: 1.2rem;
+}
+
+.post-editor .tiptap a {
+  color: var(--color-seam);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 150ms ease;
+}
+
+.post-editor .tiptap a:hover {
+  color: var(--color-seam-deep);
+}
+
+.post-editor .tiptap strong {
+  font-weight: 650;
+  color: var(--color-ink-strong);
+}
+
+.post-editor .tiptap blockquote {
+  border-left: 2px solid var(--color-seam);
+  padding-left: 1.25rem;
+  color: var(--color-muted);
+  font-style: italic;
+}
+
+.post-editor .tiptap ul,
+.post-editor .tiptap ol {
+  padding-left: 1.5rem;
+}
+
+.post-editor .tiptap ul {
+  list-style: disc;
+}
+
+.post-editor .tiptap ol {
+  list-style: decimal;
+}
+
+.post-editor .tiptap ul ul {
+  list-style: circle;
+}
+
+.post-editor .tiptap li > p {
+  margin: 0;
+}
+
+.post-editor .tiptap code {
+  border-radius: 4px;
+  background: var(--color-canvas);
+  padding: 0.12em 0.35em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875em;
+}
+
+.post-editor .tiptap pre {
+  overflow-x: auto;
+  border-radius: 6px;
+  background: var(--color-ink-strong);
+  padding: 1rem 1.25rem;
+  color: var(--color-paper);
+}
+
+.post-editor .tiptap pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
+
+.post-editor .tiptap hr {
+  margin: 2rem 0;
+  border: 0;
+  border-top: 1px solid var(--color-hairline);
+}
+
+.post-editor .tiptap img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.5rem auto;
+  border-radius: 6px;
+}
+
+.post-editor .tiptap img.ProseMirror-selectednode {
+  outline: 2px solid var(--color-seam);
+  outline-offset: 4px;
+}
+
+.post-editor .tiptap [data-youtube-video] {
+  position: relative;
+  overflow: hidden;
+  margin: 1.75rem 0;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  background: var(--color-ink-strong);
+}
+
+.post-editor .tiptap [data-youtube-video] iframe {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  border: 0;
+  pointer-events: none;
+}
+
+.post-editor .tiptap [data-youtube-video].ProseMirror-selectednode {
+  outline: 2px solid var(--color-seam);
+  outline-offset: 4px;
+}
+
+.post-editor .tiptap p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  color: var(--color-soft);
+  pointer-events: none;
+}
+
+@media (min-width: 640px) {
+  .post-editor .tiptap {
+    padding: 2rem;
+  }
+}
+
+/* Editor dialogs: quick, quiet entrance; none under reduced motion. */
+@keyframes editor-dialog-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes editor-dialog-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.editor-dialog-backdrop {
+  animation: editor-dialog-backdrop-in 160ms ease-out;
+}
+
+.editor-dialog-panel {
+  animation: editor-dialog-panel-in 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editor-toast {
+  animation: slide-up 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editor-dialog-backdrop,
+  .editor-dialog-panel,
+  .editor-toast {
+    animation: none;
+  }
+}
+
+/* Editorial news surface: warm paper, serif display, restrained motion. */
+.news-surface {
+  overflow-x: clip;
+  font-family: var(--font-manrope), sans-serif;
+}
+
+.news-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  mix-blend-mode: multiply;
+}
+
+[data-news-reveal] {
+  transition:
+    opacity 900ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 900ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 900ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-news-reveal][data-pending="true"]:not([data-visible="true"]) {
+  opacity: 0;
+  transform: translateY(2rem);
+  filter: blur(6px);
+  will-change: transform, opacity;
+}
+
+[data-news-reveal][data-visible="true"] {
+  will-change: auto;
+}
+
+@keyframes news-rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+    filter: blur(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.news-rise {
+  animation: news-rise 950ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.news-rise-1 {
+  animation-delay: 70ms;
+}
+
+.news-rise-2 {
+  animation-delay: 150ms;
+}
+
+.news-rise-3 {
+  animation-delay: 230ms;
+}
+
+.news-rise-4 {
+  animation-delay: 310ms;
+}
+
+.article-body {
+  color: var(--color-ink);
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.9;
+}
+
+.article-body > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.article-body > * + * {
+  margin-top: 1.4em;
+}
+
+.article-body h2,
+.article-body h3 {
+  color: var(--color-ink-strong);
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.article-body h2 {
+  margin-top: 2.2em;
+  font-size: clamp(1.9rem, 3vw, 2.75rem);
+}
+
+.article-body h3 {
+  margin-top: 1.9em;
+  font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+}
+
+.article-body p {
+  text-wrap: pretty;
+}
+
+.article-body > p:first-of-type::first-letter {
+  float: left;
+  padding: 0.09em 0.14em 0 0;
+  color: var(--color-seam);
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: 4.35em;
+  line-height: 0.72;
+}
+
+.article-body a {
+  color: var(--color-seam);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 300ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.article-body a:hover {
+  color: var(--color-seam-deep);
+}
+
+.article-body strong {
+  color: var(--color-ink-strong);
+  font-weight: 650;
+}
+
+.article-body ul,
+.article-body ol {
+  padding-left: 1.4rem;
+}
+
+.article-body ul {
+  list-style: disc;
+}
+
+.article-body ol {
+  list-style: decimal;
+}
+
+.article-body li {
+  padding-left: 0.35rem;
+}
+
+.article-body li + li {
+  margin-top: 0.45em;
+}
+
+.article-body li::marker {
+  color: var(--color-seam);
+}
+
+.article-body li > p {
+  margin: 0;
+}
+
+.article-body blockquote {
+  margin-top: 2.1em;
+  border-left: 2px solid var(--color-seam);
+  padding-left: 1.5rem;
+  color: var(--color-ink-strong);
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: 1.35em;
+  font-style: italic;
+  line-height: 1.45;
+}
+
+.article-body code {
+  border-radius: 4px;
+  background: var(--color-canvas);
+  padding: 0.12em 0.35em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875em;
+}
+
+.article-body pre {
+  overflow-x: auto;
+  border-radius: 0.75rem;
+  background: var(--color-ink-strong);
+  padding: 1.25rem 1.5rem;
+  color: var(--color-paper);
+}
+
+.article-body pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
+
+.article-body hr {
+  margin: 3rem 0;
+  border: 0;
+  border-top: 1px solid var(--color-hairline);
+}
+
+.article-figure {
+  margin-top: 2.4em;
+}
+
+.article-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1rem;
+}
+
+.article-figure figcaption {
+  margin-top: 0.85rem;
+  color: var(--color-muted);
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.article-video {
+  position: relative;
+  overflow: hidden;
+  margin-top: 2.4em;
+  aspect-ratio: 16 / 9;
+  border-radius: 1rem;
+  background: var(--color-ink-strong);
+}
+
+.article-video iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+@media (max-width: 639px) {
+  .article-body {
+    font-size: 1rem;
+    line-height: 1.85;
+  }
+
+  .article-body > p:first-of-type::first-letter {
+    font-size: 3.8em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-news-reveal] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+
+  .news-rise {
+    animation: none;
   }
 }
