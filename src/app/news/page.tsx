@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import SiteFooter from "@/components/layout/SiteFooter";
 import SiteHeader from "@/components/layout/SiteHeader";
 import NewsArchive from "@/components/news/NewsArchive";
 import Reveal from "@/components/news/Reveal";
-import GeologyPlate from "@/components/ui/GeologyPlate";
-import {
-  formatPostDate,
-  getPublishedPosts,
-} from "@/lib/posts";
+import { formatPostDate, getPublishedPosts } from "@/lib/posts";
 
 export const metadata: Metadata = {
   title: "Haberler ve Duyurular",
@@ -123,20 +120,24 @@ export default async function NewsPage() {
                 className={`group block`}
               >
                 <div
-                  className={`rounded-[2.25rem] bg-ink/[0.035] p-2 ring-1 ring-ink/[0.06] transition-[transform,box-shadow,background-color] duration-700 ${EASE} hover:-translate-y-1 hover:bg-ink/[0.05] hover:shadow-[0_40px_100px_-52px_rgba(23,19,16,0.55)]`}
+                  className={`aspect-square rounded-[2.25rem] bg-ink/[0.035] p-2 ring-1 ring-ink/[0.06] transition-[transform,box-shadow,background-color] duration-700 ${EASE} hover:-translate-y-1 hover:bg-ink/[0.05] hover:shadow-[0_40px_100px_-52px_rgba(23,19,16,0.55)]`}
                 >
-                  <div className="relative aspect-[4/5] overflow-hidden rounded-[calc(2.25rem-0.5rem)] bg-ink-strong">
-                    <GeologyPlate className="absolute inset-0 h-full w-full opacity-75 transition-transform duration-[1300ms] ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[1.025]" />
+                  <div className="relative h-full w-full overflow-hidden rounded-[calc(2.25rem-0.5rem)] bg-ink-strong">
+                    <Image
+                      src="/kimeris_gazete.png"
+                      alt="KIMERIS MADEN yayın arşivi gazetesi"
+                      fill
+                      preload
+                      sizes="(min-width: 1024px) 430px, (min-width: 640px) 430px, 100vw"
+                      className="object-cover object-center transition-transform duration-[1300ms] ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[1.025]"
+                    />
                     <div className="absolute inset-0 bg-gradient-to-b from-ink-strong/20 via-transparent to-ink-strong/95" />
 
-                    <div className="relative flex h-full flex-col justify-between p-6 sm:p-8">
-                      <div className="flex items-center justify-between gap-4 font-display text-[10px] font-semibold uppercase tracking-[0.2em] text-soft">
-                        <span>Yayın arşivi</span>
-                        <span className="flex h-9 w-9 items-center justify-center rounded-full border border-paper/15 bg-paper/10 text-paper">
-                          <ArrowUpRight className="h-3.5 w-3.5" />
-                        </span>
-                      </div>
+                    <span className="absolute right-5 top-5 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-paper/20 bg-ink/45 text-paper">
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </span>
 
+                    <div className="relative z-10 flex h-full flex-col justify-end p-6 sm:p-8">
                       <div>
                         <p className="font-display text-[10px] font-semibold uppercase tracking-[0.22em] text-seam-bright">
                           {latest ? "Son kayıt" : "Arşiv"}
