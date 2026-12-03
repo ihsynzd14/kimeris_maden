@@ -99,7 +99,7 @@ function FeaturedCard({ post, index }: { post: NewsShowcasePost; index: number }
 
           <div className="mt-6 lg:mt-7">
             <h3
-              className={`mt-6 max-w-[24ch] font-display text-[clamp(1.5rem,2.7vw,2.5rem)] font-extrabold leading-[1.02] tracking-[-0.04em] text-ink transition-colors duration-500 lg:line-clamp-2 ${EASE} group-hover:text-seam`}
+              className={`mt-6 max-w-[24ch] font-display text-[clamp(1.5rem,2.7vw,2.5rem)] font-extrabold leading-[1.3] tracking-[-0.04em] text-ink transition-colors duration-500 lg:line-clamp-2 ${EASE} group-hover:text-seam`}
             >
               {post.title}
             </h3>
@@ -181,7 +181,7 @@ function IndexCard({
     <Link
       href={`/news/${post.slug}`}
       className={cn(
-        "group relative flex min-h-[132px] gap-4 border-b border-r border-hairline bg-paper p-4 transition-colors duration-500 hover:bg-canvas sm:p-5 lg:h-full lg:flex-col lg:gap-0 lg:p-0",
+        "group relative flex min-h-[133px] gap-4 border-b border-r border-hairline bg-paper p-3 transition-colors duration-500 hover:bg-canvas sm:p-4 lg:h-full lg:flex-col lg:gap-0 lg:p-0",
         className,
       )}
     >
@@ -227,7 +227,7 @@ function IndexCard({
             </span>
           </div>
           <h3
-            className={`mt-1.5 line-clamp-2 font-display text-[15px] font-semibold leading-snug tracking-[-0.015em] text-ink transition-colors duration-500 ${EASE} group-hover:text-seam lg:mt-3 lg:text-[17px] lg:leading-[1.3]`}
+            className={`mt-1.5 font-display text-[15px] font-semibold leading-snug tracking-[-0.015em] text-ink transition-colors duration-500 ${EASE} group-hover:text-seam lg:mt-3 lg:line-clamp-2 lg:text-[17px] lg:leading-[1.3]`}
           >
             {post.title}
           </h3>

@@ -142,10 +142,7 @@ export default async function NewsPage() {
                         <p className="font-display text-[10px] font-semibold uppercase tracking-[0.22em] text-seam-bright">
                           {latest ? "Son kayıt" : "Arşiv"}
                         </p>
-                        <p className="mt-3 max-w-[22ch] font-editorial text-[clamp(1.8rem,3vw,2.6rem)] leading-[1.03] tracking-[-0.03em] text-paper">
-                          {latest?.title ?? "İlk kayıt hazırlanıyor"}
-                        </p>
-                        <p className="mt-4 font-display text-[10px] font-medium uppercase tracking-[0.18em] text-soft">
+                        <p className="mt-3 font-display text-[10px] font-medium uppercase tracking-[0.18em] text-soft">
                           {latest?.dateLabel ?? "Yakında"}
                         </p>
                       </div>

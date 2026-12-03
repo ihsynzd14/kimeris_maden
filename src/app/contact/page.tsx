@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
-import PageHero from "@/components/layout/PageHero";
-import PendingNote from "@/components/layout/PendingNote";
+import ContactSection from "@/components/contact/ContactSection";
 
 export const metadata: Metadata = {
   title: "İletişim",
@@ -15,11 +14,7 @@ export default function ContactPage() {
     <>
       <SiteHeader />
       <main id="main">
-        <PageHero
-          title="İletişim"
-          intro="İş birliği, tedarik ve diğer talepleriniz için ilgili ekibimize ulaşabilirsiniz."
-        />
-        <PendingNote />
+        <ContactSection />
       </main>
       <SiteFooter />
     </>

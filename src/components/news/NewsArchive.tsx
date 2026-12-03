@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import StrataField from "@/components/ui/StrataField";
 import type { PublicPost } from "@/lib/posts";
 import Reveal from "./Reveal";
@@ -9,6 +9,51 @@ import Reveal from "./Reveal";
 export type NewsPost = PublicPost & { dateLabel: string };
 
 const EASE = "ease-[cubic-bezier(0.32,0.72,0,1)]";
+
+function fold(value: string) {
+  return value
+    .toLocaleLowerCase("tr-TR")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/ı/g, "i");
+}
+
+function SearchIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+    >
+      <circle cx="8.5" cy="8.5" r="5" stroke="currentColor" strokeWidth="1.3" />
+      <path
+        d="m12.3 12.3 4.2 4.2"
+        stroke="currentColor"
+        strokeWidth="1.3"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function CloseIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+    >
+      <path
+        d="m5.5 5.5 9 9m0-9-9 9"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
 
 function ArrowIcon({ className }: { className?: string }) {
   return (
@@ -155,7 +200,7 @@ function FeaturedPost({ post }: { post: NewsPost }) {
   );
 }
 
-function ArchiveRow({
+function BlogCard({
   post,
   index,
   delay,
@@ -165,46 +210,53 @@ function ArchiveRow({
   delay: number;
 }) {
   return (
-    <Reveal delay={delay}>
+    <Reveal delay={delay} className="h-full">
       <Link
         href={`/news/${post.slug}`}
-        className={`group grid items-center gap-5 py-7 md:grid-cols-[56px_minmax(0,1fr)_170px_44px] lg:grid-cols-[76px_minmax(0,1fr)_230px_44px] lg:gap-8 lg:py-9`}
+        className={`group flex h-full flex-col overflow-hidden rounded-[1.25rem] border border-hairline bg-paper transition-[border-color,box-shadow,transform] duration-700 ${EASE} hover:-translate-y-1 hover:border-seam/30 hover:shadow-[0_30px_70px_-55px_rgba(23,19,16,0.45)]`}
       >
-        <span className="hidden font-editorial text-xl italic text-soft md:block">
-          {String(index + 2).padStart(2, "0")}
-        </span>
+        <div className="relative aspect-[16/10] overflow-hidden bg-canvas">
+          <CoverMedia
+            post={post}
+            className={`h-full w-full object-cover transition-transform duration-[1100ms] ${EASE} group-hover:scale-[1.05]`}
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink-strong/55 via-transparent to-transparent" />
+          <span className="absolute left-4 top-4 rounded-full border border-paper/20 bg-paper/90 px-3 py-1 font-display text-[9px] font-semibold uppercase tracking-[0.16em] text-ink">
+            {post.category}
+          </span>
+          <span className="absolute bottom-4 right-4 font-display text-[10px] font-medium uppercase tracking-[0.16em] text-paper/70">
+            {String(index + 2).padStart(2, "0")}
+          </span>
+        </div>
 
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-display text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">
-            <span>{post.category}</span>
-            <span className="h-1 w-1 rounded-full bg-seam/70" aria-hidden="true" />
+        <div className="flex flex-1 flex-col p-5 sm:p-6">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-display text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
             <time dateTime={post.published_at ?? post.created_at}>
               {post.dateLabel}
             </time>
           </div>
 
           <h3
-            className={`mt-2 font-editorial text-[clamp(1.55rem,2.8vw,2.35rem)] leading-[1.02] tracking-[-0.03em] text-ink transition-colors duration-500 ${EASE} group-hover:text-seam`}
+            className={`mt-3 font-editorial text-[clamp(1.4rem,2vw,1.8rem)] leading-[1.02] tracking-[-0.03em] text-ink transition-colors duration-500 ${EASE} group-hover:text-seam`}
           >
             {post.title}
           </h3>
 
           {post.excerpt && (
-            <p className="mt-2 max-w-[70ch] text-[13px] leading-relaxed text-muted line-clamp-2">
+            <p className="mt-3 line-clamp-2 text-[13px] leading-relaxed text-muted">
               {post.excerpt}
             </p>
           )}
-        </div>
 
-        <div className="relative hidden aspect-[16/10] overflow-hidden rounded-[1rem] bg-canvas md:block">
-          <CoverMedia
-            post={post}
-            className={`h-full w-full object-cover transition-transform duration-[1100ms] ${EASE} group-hover:scale-[1.06]`}
-          />
-          <div className="absolute inset-0 ring-1 ring-inset ring-ink/5" />
+          <span className="mt-auto flex items-center justify-between gap-4 border-t border-hairline pt-5">
+            <span className="font-display text-[11px] font-semibold text-ink transition-colors duration-500 group-hover:text-seam">
+              Yazıyı oku
+            </span>
+            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-hairline text-ink transition-[transform,background-color,color,border-color] duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:-translate-y-0.5 group-hover:border-ink group-hover:bg-ink group-hover:text-paper">
+              <ArrowIcon className="h-3 w-3" />
+            </span>
+          </span>
         </div>
-
-        <ArrowChip label="Yazıyı oku" />
       </Link>
     </Reveal>
   );
@@ -246,8 +298,42 @@ function EmptyArchive() {
   );
 }
 
+function NoResults({
+  query,
+  onClear,
+}: {
+  query: string;
+  onClear: () => void;
+}) {
+  const term = query.trim();
+
+  return (
+    <Reveal className="mt-10">
+      <div className="rounded-[2rem] border border-hairline bg-paper px-6 py-16 text-center">
+        <p className="font-editorial text-[clamp(2rem,4vw,3rem)] leading-[1.02] tracking-[-0.03em] text-ink">
+          Sonuç bulunamadı.
+        </p>
+        <p className="mx-auto mt-4 max-w-[52ch] text-sm leading-relaxed text-muted">
+          {term
+            ? `"${term}" için eşleşen bir kayıt yok. Farklı bir kelime deneyin veya kategori filtresini kaldırın.`
+            : "Bu kategoride yayımlanmış kayıt yok. Tüm kayıtları görüntüleyebilirsiniz."}
+        </p>
+        <button
+          type="button"
+          onClick={onClear}
+          className={`mt-7 inline-flex min-h-11 items-center rounded-full border border-hairline bg-paper px-5 font-display text-xs font-semibold text-ink transition-[border-color,background-color,color] duration-500 ${EASE} hover:border-seam/40 hover:bg-canvas hover:text-seam`}
+        >
+          Filtreleri temizle
+        </button>
+      </div>
+    </Reveal>
+  );
+}
+
 export default function NewsArchive({ posts }: { posts: NewsPost[] }) {
   const [activeCategory, setActiveCategory] = useState("Tümü");
+  const [query, setQuery] = useState("");
+  const searchRef = useRef<HTMLInputElement>(null);
 
   const categories = useMemo(() => {
     const unique = Array.from(
@@ -256,22 +342,82 @@ export default function NewsArchive({ posts }: { posts: NewsPost[] }) {
     return ["Tümü", ...unique];
   }, [posts]);
 
-  const filtered = useMemo(
-    () =>
-      activeCategory === "Tümü"
-        ? posts
-        : posts.filter((post) => post.category === activeCategory),
-    [activeCategory, posts],
-  );
+  const filtered = useMemo(() => {
+    const term = fold(query.trim());
+
+    return posts.filter((post) => {
+      const inCategory =
+        activeCategory === "Tümü" || post.category === activeCategory;
+      if (!inCategory) return false;
+      if (!term) return true;
+
+      return fold(
+        `${post.title} ${post.excerpt} ${post.category} ${post.dateLabel}`,
+      ).includes(term);
+    });
+  }, [activeCategory, posts, query]);
+
+  const clearFilters = () => {
+    setQuery("");
+    setActiveCategory("Tümü");
+    searchRef.current?.focus();
+  };
 
   const [featured, ...rest] = filtered;
 
   return (
     <div>
       <Reveal>
-        <div className="mt-12 flex flex-col gap-6 border-t border-hairline pt-6 md:flex-row md:items-center md:justify-between">
+        <div className="mt-12 border-y border-hairline py-5">
+          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <form
+              role="search"
+              onSubmit={(event) => event.preventDefault()}
+              className="relative w-full max-w-xl"
+            >
+              <label htmlFor="news-search" className="sr-only">
+                Haberlerde ara
+              </label>
+              <SearchIcon className="pointer-events-none absolute left-4 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-muted" />
+              <input
+                ref={searchRef}
+                id="news-search"
+                type="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Başlık, kategori veya kelime ara"
+                autoComplete="off"
+                className="min-h-12 w-full appearance-none rounded-full border border-hairline bg-paper py-3 pl-11 pr-12 text-sm text-ink outline-none transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-soft focus:border-seam focus:bg-paper focus:ring-2 focus:ring-seam/10 [&::-webkit-search-cancel-button]:appearance-none"
+              />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQuery("");
+                    searchRef.current?.focus();
+                  }}
+                  aria-label="Aramayı temizle"
+                  className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-muted transition-colors duration-200 hover:bg-canvas hover:text-ink"
+                >
+                  <CloseIcon className="h-4 w-4" />
+                </button>
+              )}
+            </form>
+
+            <p
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+              className="shrink-0 font-display text-[11px] font-medium uppercase tracking-[0.18em] text-soft"
+            >
+              {query.trim()
+                ? `Arama sonucu: ${filtered.length} kayıt`
+                : `${filtered.length} kayıt`}
+            </p>
+          </div>
+
           <div
-            className="flex flex-wrap gap-2"
+            className="mt-4 flex flex-wrap gap-2"
             role="group"
             aria-label="Haber kategorileri"
           >
@@ -283,7 +429,7 @@ export default function NewsArchive({ posts }: { posts: NewsPost[] }) {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setActiveCategory(category)}
-                  className={`rounded-full border px-4 py-2 font-display text-[11px] font-semibold uppercase tracking-[0.14em] transition-[background-color,color,border-color,transform] duration-500 ${EASE} active:scale-[0.97] ${
+                  className={`min-h-11 rounded-full border px-4 font-display text-[11px] font-semibold uppercase tracking-[0.14em] transition-[background-color,color,border-color,transform] duration-500 ${EASE} active:scale-[0.97] ${
                     active
                       ? "border-ink bg-ink text-paper"
                       : "border-hairline bg-paper/50 text-muted hover:border-seam/40 hover:text-ink"
@@ -294,39 +440,19 @@ export default function NewsArchive({ posts }: { posts: NewsPost[] }) {
               );
             })}
           </div>
-
-          <p
-            aria-live="polite"
-            className="shrink-0 font-display text-[11px] font-medium uppercase tracking-[0.18em] text-soft"
-          >
-            {filtered.length} kayıt
-          </p>
         </div>
       </Reveal>
 
       {posts.length === 0 ? (
         <EmptyArchive />
       ) : filtered.length === 0 ? (
-        <Reveal className="mt-12">
-          <div className="rounded-[2rem] border border-hairline bg-paper px-6 py-16 text-center">
-            <p className="font-editorial text-3xl text-ink">
-              Bu kategoride kayıt yok.
-            </p>
-            <button
-              type="button"
-              onClick={() => setActiveCategory("Tümü")}
-              className="mt-5 rounded-full border border-hairline px-5 py-2.5 font-display text-xs font-semibold text-ink transition-colors hover:border-seam/40 hover:text-seam"
-            >
-              Tüm kayıtları gör
-            </button>
-          </div>
-        </Reveal>
+        <NoResults query={query} onClear={clearFilters} />
       ) : (
         <>
           {featured && <FeaturedPost key={featured.id} post={featured} />}
 
           {rest.length > 0 && (
-            <div className="mt-20">
+            <div className="mt-16 lg:mt-20">
               <Reveal>
                 <div className="flex items-end justify-between gap-6 border-b border-hairline pb-5">
                   <div>
@@ -334,7 +460,7 @@ export default function NewsArchive({ posts }: { posts: NewsPost[] }) {
                       Arşiv akışı
                     </p>
                     <h3 className="mt-2 font-editorial text-3xl leading-none tracking-[-0.03em] text-ink sm:text-4xl">
-                      Diğer kayıtlar
+                      Diğer blog yazıları
                     </h3>
                   </div>
                   <span className="font-editorial text-lg italic text-soft">
@@ -343,13 +469,13 @@ export default function NewsArchive({ posts }: { posts: NewsPost[] }) {
                 </div>
               </Reveal>
 
-              <div className="divide-y divide-hairline border-b border-hairline">
+              <div className="mt-6 grid gap-5 sm:grid-cols-2">
                 {rest.map((post, index) => (
-                  <ArchiveRow
+                  <BlogCard
                     key={post.id}
                     post={post}
                     index={index}
-                    delay={(index % 4) * 70}
+                    delay={(index % 2) * 80}
                   />
                 ))}
               </div>

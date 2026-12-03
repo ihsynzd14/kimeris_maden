@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
-import PageHero from "@/components/layout/PageHero";
+import AboutHero from "@/components/about/AboutHero";
+import AboutWhatWeDo from "@/components/about/AboutWhatWeDo";
 import PendingNote from "@/components/layout/PendingNote";
 
 export const metadata: Metadata = {
@@ -15,11 +16,11 @@ export default function AboutPage() {
     <>
       <SiteHeader />
       <main id="main">
-        <PageHero
-          title="KIMERIS MADEN'i Tanıyın"
-          intro="KIMERIS MADEN'in faaliyet alanlarını, çalışma yaklaşımını ve kurumsal yapısını bu bölümde bulabilirsiniz. Projelerimizle ilgili teknik ve güncel bilgilere ilgili sayfalardan ulaşabilirsiniz."
-        />
-        <PendingNote />
+        <AboutHero />
+        <AboutWhatWeDo />
+        <div id="kurumsal-icerik">
+          <PendingNote />
+        </div>
       </main>
       <SiteFooter />
     </>
