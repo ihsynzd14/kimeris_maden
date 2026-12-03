@@ -20,6 +20,8 @@ export default function PostsPage() {
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("all");
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [error, setError] = useState("");
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const supabase = createClient();
 
@@ -45,6 +47,40 @@ export default function PostsPage() {
     timer.current = setTimeout(load, 300);
     return () => clearTimeout(timer.current);
   }, [search]);
+
+  async function handleDelete(post: PostRow) {
+    if (
+      !confirm(
+        `"${post.title}" kalıcı olarak silinsin mi? Bu işlem geri alınamaz.`,
+      )
+    ) {
+      return;
+    }
+
+    setDeletingId(post.id);
+    setError("");
+
+    const { data, error: deleteError } = await supabase
+      .from("posts")
+      .delete()
+      .eq("id", post.id)
+      .select("id");
+
+    if (deleteError) {
+      setError(`Yazı silinemedi: ${deleteError.message}`);
+      setDeletingId(null);
+      return;
+    }
+
+    if (!data?.length) {
+      setError("Yazı silinemedi. Silme yetkiniz olmayabilir.");
+      setDeletingId(null);
+      return;
+    }
+
+    setPosts((current) => current.filter((item) => item.id !== post.id));
+    setDeletingId(null);
+  }
 
   const badge = (s: string) =>
     s === "published" ? "Yayında" : s === "draft" ? "Taslak" : "Arşivlenmiş";
@@ -90,6 +126,15 @@ export default function PostsPage() {
         </select>
       </div>
 
+      {error && (
+        <p
+          role="alert"
+          className="mb-4 rounded-md border border-seam/30 bg-seam/5 px-4 py-3 text-sm text-seam"
+        >
+          {error}
+        </p>
+      )}
+
       {loading ? (
         <p className="text-muted" style={{ fontSize: "1rem" }}>Yükleniyor…</p>
       ) : posts.length === 0 ? (
@@ -110,7 +155,7 @@ export default function PostsPage() {
                 <th className="px-4 py-3 text-xs font-bold uppercase tracking-widest text-soft">Kategori</th>
                 <th className="px-4 py-3 text-xs font-bold uppercase tracking-widest text-soft">Durum</th>
                 <th className="px-4 py-3 text-xs font-bold uppercase tracking-widest text-soft">Güncelleme</th>
-                <th className="px-4 py-3 w-[80px]" />
+                <th className="px-4 py-3 w-[160px]" />
               </tr>
             </thead>
             <tbody>
@@ -137,12 +182,22 @@ export default function PostsPage() {
                     {new Date(post.updated_at).toLocaleDateString("tr-TR")}
                   </td>
                   <td className="px-4 py-3">
-                    <Link
-                      href={`/admin/posts/${post.id}`}
-                      className="min-h-[44px] rounded-md px-3 text-xs font-medium text-muted hover:text-seam transition-colors inline-flex items-center"
-                    >
-                      Düzenle
-                    </Link>
+                    <div className="flex items-center gap-1">
+                      <Link
+                        href={`/admin/posts/${post.id}`}
+                        className="min-h-[44px] rounded-md px-3 text-xs font-medium text-muted hover:text-seam transition-colors inline-flex items-center"
+                      >
+                        Düzenle
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => handleDelete(post)}
+                        disabled={deletingId === post.id}
+                        className="min-h-[44px] rounded-md px-3 text-xs font-medium text-seam transition-colors hover:bg-seam/10 disabled:cursor-not-allowed disabled:opacity-50"
+                      >
+                        {deletingId === post.id ? "Siliniyor…" : "Sil"}
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))}

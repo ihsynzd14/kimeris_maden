@@ -1,0 +1,186 @@
+.epcta {
+  --epcta-bg: var(--ink-strong);
+  --epcta-fg: var(--paper);
+  --epcta-muted: color-mix(in srgb, var(--paper) 58%, transparent);
+  --epcta-line: color-mix(in srgb, var(--paper) 8%, transparent);
+  --epcta-accent: var(--seam-bright);
+  --epcta-fill-bg: var(--canvas);
+  --epcta-fill-fg: var(--ink-strong);
+  --epcta-fill-muted: var(--muted);
+  --epcta-fill-line: color-mix(in srgb, var(--ink) 8%, transparent);
+  --epcta-fill-accent: var(--seam);
+
+  position: relative;
+  isolation: isolate;
+}
+
+.epcta--paper {
+  --epcta-bg: var(--paper);
+  --epcta-fg: var(--ink);
+  --epcta-muted: var(--muted);
+  --epcta-line: color-mix(in srgb, var(--ink) 8%, transparent);
+  --epcta-accent: var(--seam);
+  --epcta-fill-bg: var(--ink-strong);
+  --epcta-fill-fg: var(--paper);
+  --epcta-fill-muted: color-mix(in srgb, var(--paper) 58%, transparent);
+  --epcta-fill-line: color-mix(in srgb, var(--paper) 8%, transparent);
+  --epcta-fill-accent: var(--seam-bright);
+}
+
+.epcta__link {
+  position: relative;
+  display: block;
+  min-height: clamp(400px, 40vw, 520px);
+  overflow: hidden;
+  background: var(--epcta-bg);
+  color: var(--epcta-fg);
+  text-decoration: none;
+  isolation: isolate;
+}
+
+.epcta__face,
+.epcta__fill {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(26px, 4.5vw, 64px);
+}
+
+.epcta__face {
+  z-index: 1;
+}
+
+.epcta__fill {
+  z-index: 2;
+  background: var(--epcta-fill-bg);
+  color: var(--epcta-fill-fg);
+  pointer-events: none;
+  --epcta-r: 0px;
+  -webkit-mask-image: radial-gradient(
+    circle at var(--ex, 50%) var(--ey, 50%),
+    #000 max(0px, calc(var(--epcta-r) - 56px)),
+    transparent var(--epcta-r)
+  );
+  mask-image: radial-gradient(
+    circle at var(--ex, 50%) var(--ey, 50%),
+    #000 max(0px, calc(var(--epcta-r) - 56px)),
+    transparent var(--epcta-r)
+  );
+  transition: --epcta-r 780ms cubic-bezier(0.32, 0.72, 0, 1);
+
+  --epcta-muted: var(--epcta-fill-muted);
+  --epcta-line: var(--epcta-fill-line);
+  --epcta-accent: var(--epcta-fill-accent);
+}
+
+.epcta__link[data-on] .epcta__fill {
+  --epcta-r: 150vmax;
+}
+
+.epcta__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.epcta__eyebrow {
+  max-width: 60ch;
+  color: var(--epcta-muted);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.epcta__arrow {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: clamp(44px, 4vw, 56px);
+  height: clamp(44px, 4vw, 56px);
+  border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  border-radius: 999px;
+  color: var(--epcta-accent);
+  transition: transform 500ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.epcta__arrow svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.4;
+}
+
+.epcta__link:hover .epcta__arrow,
+.epcta__link:focus-visible .epcta__arrow {
+  transform: translate(2px, -2px);
+}
+
+.epcta__headline {
+  display: block;
+  max-width: 18ch;
+  margin: 0;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: clamp(2.35rem, 6vw, 5.4rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.92;
+  text-wrap: balance;
+}
+
+.epcta__details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--epcta-line);
+  color: var(--epcta-muted);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.epcta__details span {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.epcta__details span::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  flex: none;
+  border-radius: 999px;
+  background: var(--epcta-accent);
+  opacity: 0.75;
+}
+
+.epcta__link:focus-visible {
+  outline: 2px solid var(--epcta-accent);
+  outline-offset: -8px;
+}
+
+.epcta[data-motion="reduced"] .epcta__fill,
+.epcta[data-motion="reduced"] .epcta__arrow {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .epcta__fill,
+  .epcta__arrow {
+    transition: none;
+  }
+}
