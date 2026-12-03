@@ -57,18 +57,8 @@
   background: var(--epcta-fill-bg);
   color: var(--epcta-fill-fg);
   pointer-events: none;
-  --epcta-r: 0px;
-  -webkit-mask-image: radial-gradient(
-    circle at var(--ex, 50%) var(--ey, 50%),
-    #000 max(0px, calc(var(--epcta-r) - 56px)),
-    transparent var(--epcta-r)
-  );
-  mask-image: radial-gradient(
-    circle at var(--ex, 50%) var(--ey, 50%),
-    #000 max(0px, calc(var(--epcta-r) - 56px)),
-    transparent var(--epcta-r)
-  );
-  transition: --epcta-r 780ms cubic-bezier(0.32, 0.72, 0, 1);
+  clip-path: circle(0px at var(--ex, 50%) var(--ey, 50%));
+  transition: clip-path 780ms cubic-bezier(0.32, 0.72, 0, 1);
 
   --epcta-muted: var(--epcta-fill-muted);
   --epcta-line: var(--epcta-fill-line);
@@ -76,7 +66,7 @@
 }
 
 .epcta__link[data-on] .epcta__fill {
-  --epcta-r: 150vmax;
+  clip-path: circle(150vmax at var(--ex, 50%) var(--ey, 50%));
 }
 
 .epcta__top {
