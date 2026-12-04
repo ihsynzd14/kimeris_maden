@@ -3,8 +3,8 @@ import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import AboutHero from "@/components/about/AboutHero";
 import AboutWhatWeDo from "@/components/about/AboutWhatWeDo";
+import AboutStrategy from "@/components/about/AboutStrategy";
 import AboutWhyKimeris from "@/components/about/AboutWhyKimeris";
-import PendingNote from "@/components/layout/PendingNote";
 
 export const metadata: Metadata = {
   title: "Hakkımızda",
@@ -20,9 +20,7 @@ export default function AboutPage() {
         <AboutHero />
         <AboutWhatWeDo />
         <AboutWhyKimeris />
-        <div id="kurumsal-icerik">
-          <PendingNote />
-        </div>
+        <AboutStrategy />
       </main>
       <SiteFooter />
     </>

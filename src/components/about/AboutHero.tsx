@@ -68,7 +68,7 @@ export default function AboutHero() {
                   SARIYER / İSTANBUL
                 </p>
                 <a
-                  href="#kurumsal-icerik"
+                  href="#ne-yapiyoruz"
                   className="group inline-flex min-h-11 items-center gap-2.5 text-[12px] font-semibold tracking-[0.18em] text-paper/70 transition-colors duration-200 hover:text-paper active:text-seam-bright"
                 >
                   <svg
