@@ -4,6 +4,7 @@ import SiteFooter from "@/components/layout/SiteFooter";
 import AboutHero from "@/components/about/AboutHero";
 import AboutWhatWeDo from "@/components/about/AboutWhatWeDo";
 import AboutStrategy from "@/components/about/AboutStrategy";
+import AboutValues from "@/components/about/AboutValues";
 import AboutWhyKimeris from "@/components/about/AboutWhyKimeris";
 
 export const metadata: Metadata = {
@@ -21,6 +22,7 @@ export default function AboutPage() {
         <AboutWhatWeDo />
         <AboutWhyKimeris />
         <AboutStrategy />
+        <AboutValues />
       </main>
       <SiteFooter />
     </>
